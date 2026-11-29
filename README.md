@@ -1,25 +1,15 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1020,100:00c2a8&height=180&section=header&text=SoundGraph%20Neo4j&fontSize=46&fontColor=ffffff&animation=fadeIn&fontAlignY=36" alt="Banner SoundGraph Neo4j" width="100%" />
+  <img src="./soundgraph_01_visao_geral.gif" alt="Soundgraph - Recomendação Neo4j" width="100%" />
 
   <br><br>
 
-  <img src="https://img.shields.io/badge/Status-AI%20Engineer-success?style=for-the-badge&logo=git" alt="Status">
-  <img src="https://img.shields.io/badge/Qualidade-ISO%209001-blue?style=for-the-badge&logo=checkmarx&logoColor=white" alt="ISO 9001">
-  <img src="https://img.shields.io/badge/Governança-Indústria%204.0-orange?style=for-the-badge&logo=databricks&logoColor=white" alt="Indústria 4.0">
-  <img src="https://img.shields.io/badge/Python-%20AI-yellow?style=for-the-badge&logo=python&logoColor=white" alt="Python & IA">
-  <img src="https://img.shields.io/badge/Lean%20Six%20Sigma-Green%20Belt-purple?style=for-the-badge&logo=ercot&logoColor=white" alt="Lean Six Sigma">
-  <img src="https://img.shields.io/badge/Neo4j-5.x-008CC1?style=for-the-badge&logo=neo4j&logoColor=white" alt="Neo4j 5" />
-  <img src="https://img.shields.io/badge/Cypher-Query%20Language-4581C3?style=for-the-badge" alt="Cypher" />
-  <img src="https://img.shields.io/badge/DIO-Projeto%20de%20Dados-7B61FF?style=for-the-badge" alt="DIO" />
-  <img src="https://img.shields.io/badge/Documentation-PDF%20Report-FF6C37?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Documentação PDF" />
-  <img src="https://img.shields.io/badge/Security-Best%20Practices-2EA44F?style=for-the-badge&logo=github" alt="Boas práticas de segurança" />
-  <img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge" alt="Licença MIT" />
-  <img src="https://img.shields.io/badge/CI%2FCD-Active-success?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI/CD">
-  <img src="https://img.shields.io/badge/CodeQL-Protected-blue?style=for-the-badge&logo=github&logoColor=white" alt="CodeQL">
-  <img src="https://img.shields.io/badge/Auto--Merge-Streamlined-informational?style=for-the-badge&logo=git&logoColor=white" alt="Auto-Merge">
-  <img src="https://img.shields.io/badge/Governan%C3%A7a-4.0-critical?style=for-the-badge&logo=appveyor&logoColor=white" alt="Governança 4.0">
-  <img src="https://img.shields.io/badge/Security-Secured%20%26%20Verified-success?style=for-the-badge&logo=security&logoColor=white" alt="Security">
-
+  <img src="https://img.shields.io/badge/Neo4j-5.x-008CC1?style=flat-square&logo=neo4j&logoColor=white" alt="Neo4j 5" />
+  <img src="https://img.shields.io/badge/Cypher-Query%20Language-4581C3?style=flat-square" alt="Cypher" />
+  <img src="https://img.shields.io/badge/Python-IA-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python & IA" />
+  <img src="https://img.shields.io/badge/DIO-Projeto%20de%20Dados-7B61FF?style=flat-square" alt="DIO" />
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="Licença MIT" />
+</div>
+  
   <br><br>
 
   <h1>🎧 SoundGraph — Recomendação de músicas com Neo4j</h1>
