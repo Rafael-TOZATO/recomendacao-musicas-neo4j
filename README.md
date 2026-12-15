@@ -1,4 +1,23 @@
 <div align="center">
+  <img src="./soundgraph_01_visao_geral.gif" alt="SoundGraph — Music Discovery Engine" width="100%" />
+
+  <br><br>
+
+  <img src="https://img.shields.io/badge/Neo4j-5.x-008CC1?style=flat-square&logo=neo4j&logoColor=white" alt="Neo4j 5" />
+  <img src="https://img.shields.io/badge/Cypher-Query%20Language-4581C3?style=flat-square" alt="Cypher" />
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12" />
+  <img src="https://img.shields.io/badge/FastAPI-API-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Vercel-Production-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel Production" />
+  <img src="https://img.shields.io/badge/Agensi-Skill-2563EB?style=flat-square" alt="Agensi Skill" />
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="Licença MIT" />
+
+  <br>
+
+  [![Quality Gate](https://img.shields.io/github/actions/workflow/status/Rafael-TOZATO/recomendacao-musicas-neo4j/quality-gate.yml?branch=main&label=Quality%20Gate&style=for-the-badge)](https://github.com/Rafael-TOZATO/recomendacao-musicas-neo4j/actions/workflows/quality-gate.yml)
+  [![Secret Scan](https://img.shields.io/github/actions/workflow/status/Rafael-TOZATO/recomendacao-musicas-neo4j/gitleaks.yml?branch=main&label=Secret%20Scan&style=for-the-badge)](https://github.com/Rafael-TOZATO/recomendacao-musicas-neo4j/actions/workflows/gitleaks.yml)
+</div>
+
+<div align="center">
   <h1>SoundGraph — Music Discovery Engine</h1>
   <p><strong>Recomendação musical explicável com Python, Neo4j 5 e Cypher</strong></p>
   <p>Aplicação web com modo de demonstração local e integração opcional com Neo4j Aura.</p>
