@@ -1,101 +1,74 @@
 <div align="center">
-  <img src="./soundgraph_01_visao_geral.gif" alt="Soundgraph - Recomendação Neo4j" width="100%" />
-
-  <br><br>
-
-  <img src="https://img.shields.io/badge/Neo4j-5.x-008CC1?style=flat-square&logo=neo4j&logoColor=white" alt="Neo4j 5" />
-  <img src="https://img.shields.io/badge/Cypher-Query%20Language-4581C3?style=flat-square" alt="Cypher" />
-  <img src="https://img.shields.io/badge/Python-IA-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python & IA" />
-  <img src="https://img.shields.io/badge/DIO-Projeto%20de%20Dados-7B61FF?style=flat-square" alt="DIO" />
-  <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="Licença MIT" />
-</div>
-  
-  <br><br>
-
-  <h1>🎧 SoundGraph — Recomendação de músicas com Neo4j</h1>
-  <p><b>AI Engineer | Especialista em Governança 4.0 e Qualidade | Engenheiro Químico</b></p>
-  <p>Projeto prático da DIO para modelar preferências musicais e descobrir recomendações usando banco de dados em grafos.</p>
+  <h1>SoundGraph — Music Discovery Engine</h1>
+  <p><strong>Recomendação musical explicável com Python, Neo4j 5 e Cypher</strong></p>
+  <p>Aplicação web operacional com modo de demonstração local e integração opcional com Neo4j Aura.</p>
 </div>
 
-## 📌 Visão Geral
+## Produto
 
-O SoundGraph representa usuários, músicas, artistas, gêneros e interações em um grafo. A recomendação parte de um princípio simples e explicável: **usuários com gostos semelhantes ajudam a encontrar músicas que ainda não foram ouvidas**.
+O SoundGraph identifica ouvintes com histórico musical semelhante e recomenda faixas que o perfil ainda não ouviu. Cada resultado apresenta artista, gênero, ano, pontuação heurística e evidências de afinidade.
 
-> Projeto autoral inspirado na organização dos exemplos públicos de [`neo4j-graph-examples`](https://github.com/neo4j-graph-examples/), sem reutilizar dados proprietários.
+A aplicação possui dois modos:
+- Demo: dataset sintético em data/musicas.csv; funciona sem credenciais, chaves de API ou serviço externo.
+- Neo4j Live: consultas Cypher no banco configurado por variáveis de ambiente.
 
-## 🎯 Projeto em Destaque: Automação & Análise de Dados no McDonald's (Rua do Riachuelo, SP)
+O modo Demo não simula conexão com banco. Os resultados são identificados como demonstração.
 
-Atuação técnica focada na otimização de rotinas operacionais, monitoramento de métricas em tempo real e estruturação de rotinas de análise para o restaurante McDonald's localizado na Rua do Riachuelo, São Paulo. A solução integra pipelines de dados e visualização de dashboards funcionais para suporte à tomada de decisão rápida e controle de qualidade contínuo.
+## Executar localmente
 
-## 🧠 Por que Grafos?
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn api.index:app --reload
+```
 
-Em um modelo relacional, a pergunta “o que pessoas parecidas escutaram e eu ainda não escutei?” exige várias junções. Em Neo4j, os caminhos entre `Usuario`, `Musica`, `Artista` e `Genero` são os próprios dados, tornando a consulta mais natural, legível e fácil de evoluir.
+Abra http://127.0.0.1:8000.
 
-## 🛡️ Governança 4.0 — Segurança e Qualidade
+Endpoints:
+- GET /api/health — status e modo de execução.
+- GET /api/profiles — perfis do dataset.
+- GET /api/recommendations?user_id=u001&limit=8 — recomendações.
 
-Este repositório adota controles automatizados de Governança 4.0 para assegurar integridade dos artefatos e do código, rastreabilidade das alterações, gestão de dependências e prevenção de exposição de credenciais, aplicados conforme o escopo técnico do projeto.
+## Configurar Neo4j Aura
 
-- **Quality Gate:** Validação automatizada do escopo do repositório, incluindo integridade, testes, análise estática, tipagem ou build quando aplicáveis.
-- **Segurança de Segredos:** Varredura do histórico Git com Gitleaks Action v3.0.0.
-- **SAST:** Análise com GitHub CodeQL para linguagens suportadas e presentes no código-fonte.
-- **Dependências:** Monitoramento automatizado e revisão de vulnerabilidades conforme manifests e lockfiles existentes.
-- **Menor Privilégio:** Permissões mínimas nos workflows e checkout sem persistência desnecessária de credenciais.
-- **Rastreabilidade:** Commits, execuções e resultados dos controles registrados no GitHub Actions.
+1. Crie ou utilize uma instância Neo4j 5.x.
+2. Execute cypher/01-schema.cypher.
+3. Disponibilize data/musicas.csv para o importador Neo4j e execute cypher/02-carga.cypher.
+4. Configure NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD e NEO4J_DATABASE no ambiente de hospedagem.
+5. Reinicie ou redeploy. O endpoint /api/health deverá indicar neo4j.
 
-## 📬 CONTATOS E PERFIS
+Nunca faça commit de .env, senha, token ou URI com credenciais.
 
-💻 **PROJECTS & PORTFOLIOS**
-* **App Ecosystem / Dev Hub:**<br>https://tozato-ai-core.vercel.app
-* **H-Folio Professional:**<br>https://h-folio-I0.vercel.app
+## Deploy na Vercel
 
-🧩 **AGENSI.IO**
-* **Creator:**<br>https://www.agensi.io/creators/rafael-ornelas-tozato
+O projeto contém vercel.json com a API FastAPI em api/index.py e interface estática em public/. Conecte Rafael-TOZATO/recomendacao-musicas-neo4j à Vercel e configure as variáveis Neo4j somente se desejar o modo Live. Sem elas, o modo Demo permanece operacional.
 
-🐙 **CODES & REPOSITORIES**
-* **GitHub:**<br>https://github.com/Rafael-TOZATO
+## Algoritmo
 
-✍️ **ARTICLES & PUBLICATIONS**
-* **Medium:**<br>https://medium.com/@ornelas.tozato
-* **DEV Community:**<br>https://dev.to/rafaeltozato
+1. Recupera o histórico do perfil-alvo.
+2. Conta músicas compartilhadas com outros ouvintes.
+3. Recupera faixas dos ouvintes semelhantes que ainda não foram ouvidas.
+4. Ordena por 3 × afinidade + avaliação média + popularidade / 100.
 
-🪟 **MICROSOFT LEARN**
-* **Perfil:**<br>https://learn.microsoft.com/pt-br/users/rafaelornelastozato-2209
+A pontuação é heurística e serve para ordenação. Não representa probabilidade nem julgamento universal de qualidade musical.
 
-💼 **LINKEDIN**
-* **Perfil Profissional:**<br>https://www.linkedin.com/in/rafaeltozato81
+## Skill Agensi
 
-📬 **CONTACT**
-* **E-mail:**<br>ornelas.tozato@gmail.com
+O SKILL.md da raiz contém a habilidade universal SoundGraph Music Recommender, acompanhada de references/ e scripts/. O ZIP de publicação é soundgraph-music-recommender-skill.zip.
 
-<div align="center">
+## Estrutura
 
-[![Quality Gate](https://img.shields.io/github/actions/workflow/status/Rafael-TOZATO/recomendacao-musicas-neo4j/quality-gate.yml?branch=main&label=Quality%20Gate&style=for-the-badge)](https://github.com/Rafael-TOZATO/recomendacao-musicas-neo4j/actions/workflows/quality-gate.yml)
-[![Gitleaks](https://img.shields.io/github/actions/workflow/status/Rafael-TOZATO/recomendacao-musicas-neo4j/gitleaks.yml?branch=main&label=Gitleaks&style=for-the-badge)](https://github.com/Rafael-TOZATO/recomendacao-musicas-neo4j/actions/workflows/gitleaks.yml)
+- api/index.py — API FastAPI e integração Neo4j opcional.
+- public/index.html — interface web responsiva.
+- cypher/ — schema, carga, consultas e evidências.
+- data/musicas.csv — dataset sintético.
+- SKILL.md — instruções universais da Skill.
+- references/ e scripts/ — rubrica e recomendador local.
+- AGENSI_LISTING_METADATA.md — textos do anúncio Agensi.
+- vercel.json — roteamento da aplicação.
 
-</div>
+## Licença
 
-## 📊 Modelo do Grafo
-
-[Modelo do grafo SoundGraph](docs/modelo-grafo.svg)
-
-### Entidades e Relacionamentos
-
-- `(:Usuario {id, nome, pais})`
-- `(:Musica {id, titulo, ano, popularidade})`
-- `(:Artista {id, nome})`
-- `(:Genero {nome})`
-- `(:Usuario)-[:OUVIU {reproducoes, nota, ultimaVez}]->(:Musica)`
-- `(:Musica)-[:CRIADA_POR]->(:Artista)`
-- `(:Musica)-[:PERTENCE_A]->(:Genero)`
-
-## 🗂️ Estrutura do Repositório
-
-```text
-data/musicas.csv                         # Dataset pequeno e reproduzível
-cypher/01-schema.cypher                  # Constraints e índices
-cypher/02-carga.cypher                   # Importação idempotente com LOAD CSV
-cypher/03-consultas.cypher               # Perguntas de negócio e recomendação
-cypher/04-evidencias.cypher              # Consultas para gerar evidências no Browser
-cypher/05-limpeza.cypher                 # Limpeza controlada do dataset
-docs/modelo-grafo.svg                    # Diagrama visual do modelo
-docs/Dossie_Tecnico_SoundGraph_Neo4j.pdf # Dossiê técnico completo em PDF
+MIT. O dataset incluído é sintético e destinado a demonstração e testes.

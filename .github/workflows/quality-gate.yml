@@ -1,4 +1,4 @@
-name: Static Documentation Quality Gate
+name: SoundGraph Quality Gate
 
 on:
   push:
@@ -16,30 +16,47 @@ concurrency:
 
 jobs:
   validate:
-    name: PDF integrity and repository structure
+    name: Application, data and package validation
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
-
-      - name: Install qpdf
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends -y qpdf
-
-      - name: Validate documentation and data assets
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+      - name: Compile Python modules
+        run: python -m compileall -q api scripts tests
+      - name: Run tests
+        run: pytest -q
+      - name: Validate required product assets
         shell: bash
         run: |
           set -euo pipefail
           test -s README.md
-          test -d cypher
-          test -d data
+          test -s SKILL.md
+          test -s AGENSI_LISTING_METADATA.md
+          test -s public/index.html
+          test -s api/index.py
           test -s data/musicas.csv
-          find cypher -maxdepth 1 -type f -name '*.cypher' -print -quit | grep -q .
+          test -s soundgraph-music-recommender-skill.zip
+          python - <<'PY'
+          from zipfile import ZipFile
+          with ZipFile('soundgraph-music-recommender-skill.zip') as z:
+              names = set(z.namelist())
+              assert 'SKILL.md' in names
+              assert 'references/modelo-e-rubrica.md' in names
+              assert 'scripts/recommend.py' in names
+              assert 'data/musicas.csv' in names
+              assert not any('__pycache__' in n or n.endswith('.pyc') for n in names)
+          PY
           pdf="$(find . -maxdepth 1 -type f -iname '*.pdf' -print -quit)"
           test -n "$pdf"
           test "$(head -c 5 "$pdf")" = "%PDF-"
-          qpdf --check "$pdf"
