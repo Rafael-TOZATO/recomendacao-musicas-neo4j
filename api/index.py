@@ -109,7 +109,7 @@ def home():
     return FileResponse(ROOT / "public" / "index.html")
 
 @app.get("/api/health")
-def health() -> dict[str, Any] | JSONResponse:
+def health() -> Any:
     if neo4j_configured():
         try:
             with _driver() as driver:
