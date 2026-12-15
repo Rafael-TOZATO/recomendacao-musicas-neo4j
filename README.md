@@ -1,18 +1,18 @@
 <div align="center">
   <h1>SoundGraph — Music Discovery Engine</h1>
   <p><strong>Recomendação musical explicável com Python, Neo4j 5 e Cypher</strong></p>
-  <p>Aplicação web operacional com modo de demonstração local e integração opcional com Neo4j Aura.</p>
+  <p>Aplicação web com modo de demonstração local e integração opcional com Neo4j Aura.</p>
 </div>
 
 ## Produto
 
 O SoundGraph identifica ouvintes com histórico musical semelhante e recomenda faixas que o perfil ainda não ouviu. Cada resultado apresenta artista, gênero, ano, pontuação heurística e evidências de afinidade.
 
-A aplicação possui dois modos:
-- Demo: dataset sintético em data/musicas.csv; funciona sem credenciais, chaves de API ou serviço externo.
-- Neo4j Live: consultas Cypher no banco configurado por variáveis de ambiente.
+- **Demo:** dataset sintético em `data/musicas.csv`; funciona sem credenciais ou serviço externo.
+- **Neo4j Live:** utiliza consultas Cypher em uma instância Neo4j 5 configurada por variáveis de ambiente.
+- O modo ativo é exibido pela interface e pelo endpoint `/api/health`.
 
-O modo Demo não simula conexão com banco. Os resultados são identificados como demonstração.
+O dataset incluído é sintético e não representa ouvintes reais.
 
 ## Executar localmente
 
@@ -26,48 +26,64 @@ uvicorn api.index:app --reload
 
 Abra http://127.0.0.1:8000.
 
-Endpoints:
-- GET /api/health — status e modo de execução.
-- GET /api/profiles — perfis do dataset.
-- GET /api/recommendations?user_id=u001&limit=8 — recomendações.
+### Endpoints
 
-## Configurar Neo4j Aura
+- `GET /api/health` — status, modo ativo e conectividade Neo4j.
+- `GET /api/profiles` — perfis da fonte ativa.
+- `GET /api/recommendations?user_id=u001&limit=8` — recomendações explicáveis.
 
-1. Crie ou utilize uma instância Neo4j 5.x.
-2. Execute cypher/01-schema.cypher.
-3. Disponibilize data/musicas.csv para o importador Neo4j e execute cypher/02-carga.cypher.
-4. Configure NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD e NEO4J_DATABASE no ambiente de hospedagem.
-5. Reinicie ou redeploy. O endpoint /api/health deverá indicar neo4j.
+## Configurar Neo4j AuraDB
 
-Nunca faça commit de .env, senha, token ou URI com credenciais.
+1. Crie uma instância Neo4j AuraDB Free ou utilize uma instância Neo4j 5 existente.
+2. Configure localmente `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` e `NEO4J_DATABASE`.
+3. Importe o dataset de demonstração executando `python scripts/import_neo4j.py`. O importador cria constraints e importa os registros de forma idempotente.
+4. Alternativamente, execute `cypher/01-schema.cypher` e `cypher/02-carga.cypher` no Neo4j Browser. A carga utiliza a URL pública do CSV e é compatível com AuraDB.
+5. Cadastre as mesmas variáveis como segredos de produção na Vercel e faça um redeploy.
+6. Confirme em `/api/health` os valores `mode: neo4j` e `neo4j_connected: true`.
+
+Se o Neo4j estiver parcialmente configurado ou indisponível, a API retorna HTTP 503. Ela não apresenta silenciosamente resultados sintéticos como se fossem dados reais.
+
+**Segurança:** nunca faça commit de `.env`, senhas, tokens ou URIs com credenciais. Utilize variáveis de ambiente criptografadas na hospedagem.
 
 ## Deploy na Vercel
 
-O projeto contém vercel.json com a API FastAPI em api/index.py e interface estática em public/. Conecte Rafael-TOZATO/recomendacao-musicas-neo4j à Vercel e configure as variáveis Neo4j somente se desejar o modo Live. Sem elas, o modo Demo permanece operacional.
+O projeto contém `vercel.json` com a API FastAPI em `api/index.py` e interface estática em `public/`. Conecte o repositório à Vercel. Sem variáveis Neo4j, o modo Demo permanece disponível; com as quatro variáveis válidas, o serviço consulta o banco conectado.
 
 ## Algoritmo
 
 1. Recupera o histórico do perfil-alvo.
-2. Conta músicas compartilhadas com outros ouvintes.
-3. Recupera faixas dos ouvintes semelhantes que ainda não foram ouvidas.
-4. Ordena por 3 × afinidade + avaliação média + popularidade / 100.
+2. Conta músicas distintas compartilhadas com outros ouvintes.
+3. Recupera faixas dos ouvintes semelhantes que ainda não foram ouvidas pelo alvo.
+4. Soma a contribuição de afinidade, avaliação e popularidade por ouvinte semelhante.
+5. Ordena por pontuação decrescente, popularidade decrescente e título.
 
-A pontuação é heurística e serve para ordenação. Não representa probabilidade nem julgamento universal de qualidade musical.
+A pontuação é heurística e serve para ordenação. Não representa probabilidade de preferência.
+
+## Testes e qualidade
+
+```bash
+pytest -q
+python -m compileall -q api scripts tests
+```
+
+O GitHub Actions executa validação da aplicação, do pacote Skill e dos arquivos essenciais. O Gitleaks verifica a presença de segredos.
 
 ## Skill Agensi
 
-O SKILL.md da raiz contém a habilidade universal SoundGraph Music Recommender, acompanhada de references/ e scripts/. O ZIP de publicação é soundgraph-music-recommender-skill.zip.
+O `SKILL.md` da raiz contém a habilidade universal SoundGraph Music Recommender. O pacote inclui referências, recomendador local, importador Neo4j e dataset sintético. O arquivo de anúncio é `AGENSI_LISTING_METADATA.md`.
 
 ## Estrutura
 
-- api/index.py — API FastAPI e integração Neo4j opcional.
-- public/index.html — interface web responsiva.
-- cypher/ — schema, carga, consultas e evidências.
-- data/musicas.csv — dataset sintético.
-- SKILL.md — instruções universais da Skill.
-- references/ e scripts/ — rubrica e recomendador local.
-- AGENSI_LISTING_METADATA.md — textos do anúncio Agensi.
-- vercel.json — roteamento da aplicação.
+- `api/index.py` — API FastAPI e integração Neo4j.
+- `public/index.html` — interface web responsiva.
+- `cypher/` — schema, carga e consultas.
+- `data/musicas.csv` — dataset sintético.
+- `SKILL.md` — instruções universais da habilidade.
+- `references/` — modelo de grafo e rubrica.
+- `scripts/recommend.py` — recomendador local.
+- `scripts/import_neo4j.py` — importador idempotente para Neo4j.
+- `AGENSI_LISTING_METADATA.md` — conteúdo do anúncio.
+- `vercel.json` — roteamento da Vercel.
 
 ## Licença
 
