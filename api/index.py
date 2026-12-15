@@ -19,7 +19,7 @@ def load_rows() -> list[dict[str, str]]:
         return list(csv.DictReader(file, delimiter=";"))
 
 def neo4j_configured() -> bool:
-    return bool(os.getenv("NEO4J_URI") and os.getenv("NEO4J_PASSWORD"))
+    return bool(os.getenv("NEO4J_URI") or os.getenv("NEO4J_PASSWORD"))
 
 def _driver():
     from neo4j import GraphDatabase
