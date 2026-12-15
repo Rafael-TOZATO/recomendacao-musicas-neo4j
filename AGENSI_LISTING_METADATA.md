@@ -43,7 +43,7 @@ A habilidade recupera o histórico do perfil-alvo, calcula a sobreposição com 
 O modo local não exige API key. Para dados próprios, configure uma instância Neo4j e forneça as variáveis de ambiente no runtime. O dataset que acompanha o pacote é sintético. A pontuação é heurística, não representa probabilidade de preferência. A habilidade não afirma disponibilidade em streaming sem verificação externa.
 
 ### Technical details
-FastAPI, Python 3.10+, Neo4j Python Driver 5.x, Neo4j 5.x, Cypher, dataset CSV delimitado por ponto e vírgula, interface HTML/CSS/JavaScript responsiva, endpoints REST /api/health, /api/profiles e /api/recommendations. Modo Demo sem dependências externas de dados; modo Live por variáveis NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD e NEO4J_DATABASE. Deploy compatível com Vercel Functions.
+FastAPI, Python 3.12, Neo4j Python Driver 5.x, Neo4j 5.x, Cypher, importador idempotente, dataset CSV delimitado por ponto e vírgula, interface HTML/CSS/JavaScript responsiva, endpoints REST /api/health, /api/profiles e /api/recommendations. Modo Demo sem dependências externas de dados; modo Live por variáveis NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD e NEO4J_DATABASE. Deploy compatível com Vercel Functions.
 
 ## Passo 3 — See it in action
 
